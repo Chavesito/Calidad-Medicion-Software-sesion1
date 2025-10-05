@@ -8,16 +8,19 @@ G = nx.DiGraph()
 G.add_node(1, label="Nodo 1\n(main)")
 G.add_node(2, label="Nodo 2\n(rama 2)")
 G.add_node(3, label="Nodo 3\n(rama 2)")
+G.add_node(4, label="Nodo 4\n(main)")
 
 # Agregar conexión (1 → 2)
 G.add_edge(1, 2)
 G.add_edge(2, 3)
+G.add_edge(1, 4)
+G.add_edge(3, 4)
 
 # Ubicacion de los nodos
-pos = {1: (0, 0), 2: (1, 1), 3: (2, 1)}
+pos = {1: (0, 0), 2: (1, 1), 3: (2, 1), 4: (3, 0)}
 
 # Dibujar nodos
-nx.draw(G, pos, with_labels=False, node_size=2000, node_color=["limegreen", "gold","gold"], arrows=True)
+nx.draw(G, pos, with_labels=False, node_size=2000, node_color=["limegreen", "gold","gold","limegreen"], arrows=True)
 
 # Dibujar etiquetas personalizadas
 labels = nx.get_node_attributes(G, 'label')
